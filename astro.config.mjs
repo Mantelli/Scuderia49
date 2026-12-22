@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap"
 import remarkMath from "remark-math"
 import rehypeKatex from "rehype-katex"
 import { unified } from "@astrojs/markdown-remark"
+import { remarkMoeda } from "./src/lib/remark-moeda.mjs"
 import { remarkObsidian } from "./src/lib/remark-obsidian.mjs"
 
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
   integrations: [sitemap()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkObsidian, remarkMath],
+      remarkPlugins: [remarkObsidian, remarkMath, remarkMoeda],
       // MathML é renderizado nativamente pelo navegador: sem CSS nem fontes extras
       rehypePlugins: [[rehypeKatex, { output: "mathml" }]],
     }),
