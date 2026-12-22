@@ -46,7 +46,7 @@ O visual do site dentro do Obsidian vem do snippet `content/.obsidian/snippets/s
 
 ## Redação na nuvem
 
-Os comandos `/redacao`, `/revisar`, `/editar` e `/publicar` também funcionam numa sessão do Claude Code na nuvem, sem o PC ligado. Ideias, rascunhos, originais e kits ficam num repositório privado (`scuderia49-cofre`), porque este aqui é público. Selecione os dois repositórios ao abrir a sessão.
+Os comandos `/redacao`, `/criativo` (conversa que leva da ideia ao rascunho), `/revisar`, `/editar` e `/publicar` também funcionam numa sessão do Claude Code na nuvem, sem o PC ligado. Ideias, rascunhos, originais e kits ficam num repositório privado (`scuderia49-cofre`), porque este aqui é público. Selecione os dois repositórios ao abrir a sessão.
 
 - `scripts/cofre-nuvem.sh` busca o cofre privado e devolve o que mudou. No PC, não faz nada.
 - `scripts/publicar-nuvem.sh "<post>"` publica um único post, com as imagens que ele usa, na `v4`.

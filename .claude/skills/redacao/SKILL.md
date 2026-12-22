@@ -15,5 +15,5 @@ description: Mostra a situação da redação da Scuderia 49 (o que está no Box
 | Rascunho | Formato | Palavras | Etapa | Próximo passo |
 |---|---|---|---|---|
 
-   Etapas: `rascunho` → escrever e mandar `/revisar` · `revisado` → ajustar, aprovar e `/editar` · `aprovado` → `/editar` · `editado` → `/publicar`.
+   Etapas: ideia → `/criativo` · `rascunho` → escrever (se travar, `/criativo`) e mandar `/revisar` · `revisado` → ajustar, aprovar e `/editar` · `aprovado` → `/editar` · `editado` → `/publicar`.
 5. Feche com uma linha de incentivo concreta e honesta (ex.: "Faz 9 dias do último post; o Pit Stop sobre X está a 120 palavras de ficar pronto").
