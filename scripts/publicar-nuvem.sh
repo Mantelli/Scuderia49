@@ -18,9 +18,13 @@ POST="${1:-}"
 [[ "$POST" == "content/20 - Linha de Montagem/"*.md && -f "$POST" ]] || fail "informe o post, em content/20 - Linha de Montagem/."
 grep -q '^status: *Postado' "$POST" || fail "o post precisa estar com status: Postado."
 
+# o endereço do Google Doc é só da redação: não vai para o repositório público
+semdoc="$(mktemp)"
+awk '/^---$/ {n++} !(n == 1 && /^doc:/)' "$POST" >"$semdoc" && cat "$semdoc" >"$POST"
+
 git fetch -q origin v4
 TMP="$(mktemp -d)"
-trap 'cd "$REPO"; git worktree remove --force "$TMP/site" >/dev/null 2>&1 || true; rm -rf "$TMP"' EXIT
+trap 'cd "$REPO"; git worktree remove --force "$TMP/site" >/dev/null 2>&1 || true; rm -rf "$TMP" "$semdoc"' EXIT
 git worktree add -q --detach "$TMP/site" origin/v4
 
 arquivos=("$POST")

@@ -17,6 +17,12 @@ Rode `scripts/cofre-nuvem.sh` **antes de começar** e de novo **no fim**, mesmo 
 - Nunca faça commit de ideias, rascunhos ou originais neste repositório: ele é público.
 - Na nuvem, leia também `../scuderia49-cofre/memoria-claude/redacao-voz-do-autor.md` e siga. Passe as regras ao agente, mas não copie o conteúdo para este repositório.
 
+## Texto no Google Docs
+
+Se o autor escreve no Google Docs, leia `.claude/skills/redacao/google-docs.md`. Puxe o Doc para o Box **antes** do passo 1, sempre, mesmo que o rascunho já exista: o autor pode ter mexido nele. Procure no Drive quando ele falar em Doc/Drive ou quando o rascunho pedido não estiver no Box.
+
+Nesse caso, o autor não vai abrir o Obsidian. No passo 5, mostre **na conversa** a revisão completa: veredito, pontos fortes, o que melhorar, fatos a conferir e cada comentário pontual com o trecho a que se refere. Próximo passo: ajustar **no próprio Doc** e mandar `/revisar` de novo ou, se estiver satisfeito, `/editar`.
+
 ## Passos
 
 1. **Ache o rascunho** em `content/10 - Box/` (ignore `.gitkeep`):

@@ -53,6 +53,10 @@ Os comandos `/redacao`, `/revisar`, `/editar` e `/publicar` também funcionam nu
 
 Sem o servidor (abaixo), o cofre privado e o Syncthing não conversam entre si: o que é escrito no Obsidian não chega sozinho à nuvem, e vice-versa.
 
+## Escrever no Google Docs
+
+Em vez do Obsidian, dá para escrever num Google Doc, na pasta `Rascunhos` da pasta `Scuderia 49` do Drive. Numa sessão na nuvem com o conector do Google Drive, o `/revisar` puxa o Doc para o cofre com `scripts/doc-para-cofre.mjs`. Tudo é opcional no Doc: `Formato: pensata`, `Lead: ...`, `Nota do autor: ...`, fotos no lugar delas e recados `[entre colchetes]`, que não vão ao ar. Até o `/editar`, vale o Doc; depois, vale o cofre.
+
 ## Servidor (no lugar do PC)
 
 Um servidor Debian pequeno pode fazer o papel do PC: recebe o Obsidian pelo Syncthing, junta com o cofre privado e publica. Tudo fica em `scripts/servidor/`.

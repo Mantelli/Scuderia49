@@ -18,6 +18,15 @@ Rode `scripts/cofre-nuvem.sh` **antes de começar** e de novo **no fim**, mesmo 
 - Nunca faça commit de ideias, rascunhos ou originais neste repositório: ele é público.
 - Na nuvem, leia também `../scuderia49-cofre/memoria-claude/redacao-voz-do-autor.md` e siga. Passe as regras ao agente, mas não copie o conteúdo para este repositório.
 
+## Texto no Google Docs
+
+Se o autor escreve no Google Docs, leia `.claude/skills/redacao/google-docs.md`. Para um rascunho com `doc:` no frontmatter que ainda não esteja `editado`:
+
+- Puxe o Doc de novo antes do passo 1, com `--aprovado`. O autor ter digitado `/editar` já é a aprovação, desde que o texto tenha passado pelo Revisor; se nunca passou, pergunte se ele quer pular essa etapa.
+- As sugestões do Revisor foram respondidas pelo autor no Doc. Não reaplique as que ele ignorou.
+- No fim, crie na pasta `Rascunhos` um Doc novo chamado "✂️ <título>" com o texto editado, sem frontmatter nem comentários `%%`, trocando cada `![[foto.jpg]]` por "(foto: descrição)", para ele ler no celular (`create_file` com `contentMimeType: text/markdown`). Avise que esse Doc é só para leitura: o que ele quiser mudar, pede na conversa.
+- Mostre as mudanças na conversa e mande ler o Doc "✂️", não o Obsidian.
+
 ## Passos
 
 1. **Ache o rascunho** em `content/10 - Box/` como no /revisar (com argumento: nome ou `title` que contém o termo; sem argumento: o mais recente com `status: aprovado`).
