@@ -44,6 +44,15 @@ O que funciona como no Obsidian:
 
 O visual do site dentro do Obsidian vem do snippet `content/.obsidian/snippets/scuderia49.css`.
 
+## Redação na nuvem
+
+Os comandos `/redacao`, `/revisar`, `/editar` e `/publicar` também funcionam numa sessão do Claude Code na nuvem, sem o PC ligado. Ideias, rascunhos, originais e kits ficam num repositório privado (`scuderia49-cofre`), porque este aqui é público. Selecione os dois repositórios ao abrir a sessão.
+
+- `scripts/cofre-nuvem.sh` busca o cofre privado e devolve o que mudou. No PC, não faz nada.
+- `scripts/publicar-nuvem.sh "<post>"` publica um único post, com as imagens que ele usa, na `v4`.
+
+O cofre privado e o Syncthing ainda não conversam entre si: o que é escrito no Obsidian não chega sozinho à nuvem, e vice-versa.
+
 ## Rodar localmente
 
 Requer Node 22.23 ou mais novo.
