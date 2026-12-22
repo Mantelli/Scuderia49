@@ -27,3 +27,6 @@ content/10 - Box/*
 
 # Kits do Instagram (gerados; vão pro celular pelo Syncthing)
 content/70 - Instagram/
+
+# Aviso que o servidor deixa no Obsidian quando trava
+content/⚠️ Servidor parou.md

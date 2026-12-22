@@ -5,6 +5,7 @@ description: Mostra a situação da redação da Scuderia 49 (o que está no Box
 
 # /redacao: painel da redação
 
+0. Rode `scripts/cofre-nuvem.sh` para buscar o cofre (no PC, não faz nada). Se ele não conseguir clonar, adicione `Mantelli/scuderia49-cofre` à sessão (ferramenta `add_repo`) e rode de novo.
 1. Liste os `.md` de `content/10 - Box/` lendo o frontmatter de cada um (`title`, `status`, `tags`) e a data de modificação. Conte as palavras do corpo, ignorando frontmatter e comentários `%% %%`.
 2. Liste quantas ideias há em `content/00 - Caixa de Ideias/` (títulos das 5 mais recentes).
 3. Veja a data do post mais recente em `content/20 - Linha de Montagem/` e há quantos dias foi.

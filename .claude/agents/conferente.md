@@ -27,6 +27,7 @@ Leia o arquivo inteiro e confira cada item. Classifique cada problema como **BLO
 - Assinatura no fim. (AVISO; pode adicionar você mesmo)
 
 **Build**
+- Se não houver `node_modules`, rode `npm ci` antes.
 - Rode `npm run build` na raiz do projeto. Se falhar, é BLOQUEIO: mostre o erro relevante.
 
 ## Se houver BLOQUEIO
@@ -42,10 +43,13 @@ Depois responda com a lista de bloqueios e avisos.
 
 ## Se estiver tudo certo (só avisos ou nada)
 1. Remova do texto todos os comentários de bastidor da redação: blocos e linhas `%% 📝 ... %%`, `%% ✂️ ... %%`, `%% 🏁 ... %%`, `%% 📷 ... %%`, `%% ⚠️ ... %%`. Não remova outros comentários `%%` do autor.
-2. No frontmatter: `status: Postado`, `date:` com a data de hoje (AAAA-MM-DD), `hora:` com a hora atual entre aspas ("HH:MM", serve para desempatar a numeração de posts do mesmo dia), adicione a tag `post` se faltar, remova `veredito` se existir.
+2. No frontmatter: `status: Postado`, `date:` com a data de hoje (AAAA-MM-DD), `hora:` com a hora atual entre aspas ("HH:MM", serve para desempatar a numeração de posts do mesmo dia; use sempre o horário de Brasília: `TZ=America/Sao_Paulo date "+%F %H:%M"`), adicione a tag `post` se faltar, remova `veredito` se existir.
 3. Mova o arquivo para `content/20 - Linha de Montagem/AAAA-MM-DD-<slug>.md` (use `mv`).
 4. Rode `npm run build` de novo para garantir.
-5. Publique na hora: `QUIET_SECONDS=0 scripts/publicar-cofre.sh`. Confira a saída ("Enviado para o GitHub").
+5. Publique na hora e confira a saída ("Enviado para o GitHub"):
+   - **No PC**: `QUIET_SECONDS=0 scripts/publicar-cofre.sh`
+   - **Na nuvem** (`CLAUDE_CODE_REMOTE=true`): `scripts/publicar-nuvem.sh "content/20 - Linha de Montagem/<arquivo>.md"`
+   - Se o envio falhar, o post **não** foi publicado: devolva o arquivo para `content/10 - Box/` com `status: editado` e relate o erro. Não tente outro caminho para enviar.
 6. Gere o kit do Instagram do post: `npm run insta -- <slug>` (vai para `content/70 - Instagram/<slug>/`, fora do git). Se falhar, só avise; não bloqueia a publicação.
 7. Responda com: título, endereço final `https://scuderia49.com.br/posts/<slug>/`, avisos que ficaram e o lembrete de que o site atualiza em cerca de 1 minuto.
 
