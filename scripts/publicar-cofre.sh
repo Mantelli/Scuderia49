@@ -97,7 +97,7 @@ if [ -n "$changed" ]; then
 fi
 
 # traz o que houver de novo no GitHub e envia
-if ! git pull -q --rebase --autostash origin "$BRANCH"; then
+if ! git pull -q --rebase --autostash ${PULL_ESTRATEGIA:+-X "$PULL_ESTRATEGIA"} origin "$BRANCH"; then
   git rebase --abort >/dev/null 2>&1
   fail "Conflito ao sincronizar com o GitHub. Resolva manualmente no PC."
 fi

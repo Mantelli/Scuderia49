@@ -51,7 +51,29 @@ Os comandos `/redacao`, `/revisar`, `/editar` e `/publicar` também funcionam nu
 - `scripts/cofre-nuvem.sh` busca o cofre privado e devolve o que mudou. No PC, não faz nada.
 - `scripts/publicar-nuvem.sh "<post>"` publica um único post, com as imagens que ele usa, na `v4`.
 
-O cofre privado e o Syncthing ainda não conversam entre si: o que é escrito no Obsidian não chega sozinho à nuvem, e vice-versa.
+Sem o servidor (abaixo), o cofre privado e o Syncthing não conversam entre si: o que é escrito no Obsidian não chega sozinho à nuvem, e vice-versa.
+
+## Servidor (no lugar do PC)
+
+Um servidor Debian pequeno pode fazer o papel do PC: recebe o Obsidian pelo Syncthing, junta com o cofre privado e publica. Tudo fica em `scripts/servidor/`.
+
+1. No [Cloud Shell](https://shell.cloud.google.com), crie a máquina com as opções do nível grátis do Google Cloud (`e2-micro`, região dos EUA, disco padrão de 30 GB):
+
+   ```bash
+   gcloud services enable compute.googleapis.com && gcloud compute instances create scuderia49 --zone=us-east1-b --machine-type=e2-micro --image-family=debian-12 --image-project=debian-cloud --boot-disk-size=30GB --boot-disk-type=pd-standard
+   ```
+
+2. Entre nela pelo botão **SSH** do console e rode (na primeira vez ele mostra duas chaves para autorizar no GitHub; depois, rode de novo):
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/Mantelli/Scuderia49/v4/scripts/servidor/instalar.sh | sudo bash
+   ```
+
+3. `sudo scuderia parear <ID do PC> PC`, adicione o ID do servidor no Syncthing do PC, compartilhe a pasta do cofre com ele e rode `sudo scuderia aceitar`.
+4. Quando `sudo scuderia status` disser que faltam 0 itens, desligue o timer do PC (`systemctl --user disable --now scuderia49-publicar.timer`) e rode `sudo scuderia ligar`. **Nunca deixe os dois publicando ao mesmo tempo.**
+5. Pareie o celular e o tablet direto com o servidor (`sudo scuderia parear <ID> <nome>`). Só então o PC pode ficar desligado.
+
+Se o mesmo trecho mudar no Obsidian e na nuvem, vale o do Obsidian. Nos rascunhos, a versão da nuvem fica num arquivo ao lado; nos posts publicados, fica no histórico do Git. Se algo travar, aparece a nota `⚠️ Servidor parou` no próprio Obsidian.
 
 ## Rodar localmente
 
