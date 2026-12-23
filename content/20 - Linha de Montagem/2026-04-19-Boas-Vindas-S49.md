@@ -29,7 +29,7 @@ Como todo gearhead, minha história com carros começou na infância. Meu pai co
 > Logo logo teremos nosso primeiro "project car" na garagem, aguardem!
 
 ## Nossa Casa
-Em breve nossa página no Instagram estará ativa de novo. Lá será o nosso ponto de encontro para trocar ideia, rir juntos, reclamar do preço da gasolina e, claro, falar mal do Detran — afinal, os caras implicam com qualquer coisa, né? kkkk. 
+Nossa página no Instagram está ativa de novo: [**@scuderia49.br**](https://www.instagram.com/scuderia49.br/). Lá é o nosso ponto de encontro para trocar ideia, rir juntos, reclamar do preço da gasolina e, claro, falar mal do Detran — afinal, os caras implicam com qualquer coisa, né? kkkk. 
 Sintam-se à vontade para ler e contribuir.
 
 **Até a próxima!**
