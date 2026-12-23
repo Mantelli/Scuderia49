@@ -8,7 +8,7 @@ argument-hint: "[parte do nome do post] [agora | dia e hora | cancelar] ou lista
 
 Pedido: `$ARGUMENTS`
 
-Quem publica é o GitHub (`.github/workflows/instagram.yml`), que olha a fila a cada meia hora, mais ou menos. Aqui você só prepara e põe na fila.
+Quem publica é o GitHub (`.github/workflows/instagram.yml`), pelo Buffer. Ele olha a fila a cada meia hora, mais ou menos. Aqui você só prepara e põe na fila.
 
 1. Rode `scripts/cofre-nuvem.sh` (veja `/publicar` se der erro).
 2. Pedido de `lista`: rode `node scripts/instagram-agendar.mjs lista` e resuma. Pare aqui.
@@ -21,4 +21,4 @@ Quem publica é o GitHub (`.github/workflows/instagram.yml`), que olha a fila a 
    - Para tirar da fila: `<slug> cancelar`.
 8. Rode `scripts/cofre-nuvem.sh` de novo e responda com o horário combinado, avisando que pode atrasar alguns minutos.
 
-Regras: nunca peça nem aceite a chave do Instagram na conversa; ela mora no segredo `IG_TOKEN` do GitHub. Nunca chame a API do Instagram daqui. Se o robô parar (`PARADO` na lista), explique o erro e só agende de novo com novo ok.
+Regras: nunca peça nem aceite a chave do Buffer na conversa; ela mora no segredo `BUFFER_API_KEY` do GitHub. Nunca chame a API do Buffer daqui. Se o robô parar (`PARADO` na lista), explique o erro e só agende de novo com novo ok.

@@ -1,6 +1,6 @@
 name: Instagram
 
-# Publica os carrosséis que o autor aprovou (instagram/fila) e renova a chave.
+# Publica pelo Buffer os carrosséis que o autor aprovou (instagram/fila).
 on:
   schedule:
     - cron: "11,41 * * * *"
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: testar só confere a chave; publicar roda a fila
+        description: testar só confere a chave e a conta; publicar roda a fila
         type: choice
         options: [testar, publicar]
         default: testar
@@ -36,13 +36,13 @@ jobs:
           node-version: 22
       - name: Rodar
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ACAO: ${{ inputs.acao }}
         run: node scripts/instagram-publicar.mjs "$ACAO"
       - name: Guardar o resultado
         if: always()
         run: |
-          git add -A -- instagram public
+          git add -A -- instagram
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

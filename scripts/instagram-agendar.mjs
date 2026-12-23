@@ -51,7 +51,7 @@ if (!cancelar) {
   const legenda = fs.readFileSync(path.join(kit, "legenda.txt"), "utf8").trim()
   const imagens = fs.readdirSync(kit).filter((f) => /^\d\d-.*\.jpg$/.test(f)).sort()
   if (imagens.length < 2 || imagens.length > 10) falha(`o carrossel precisa de 2 a 10 imagens; este tem ${imagens.length}.`)
-  if ([...legenda].length > 2200) falha("a legenda passa de 2.200 caracteres.")
+  if (legenda.length + legenda.split("\n").length > 2200) falha("a legenda passa de 2.200 caracteres.") // o Buffer conta cada quebra de linha como 2
   if ((legenda.match(/#[\p{L}\p{N}_]+/gu) ?? []).length > 30) falha("a legenda passa de 30 hashtags.")
   if ((legenda.match(/(^|\s)@\w/g) ?? []).length > 20) falha("a legenda passa de 20 menções.")
   if (!legenda.includes(`/posts/${slug}/`)) falha(`a legenda precisa ter o endereço do texto (/posts/${slug}/): é por ele que o robô evita postar em dobro.`)
@@ -68,7 +68,7 @@ const wt = path.join(tmp, "v4")
 try {
   git(ROOT, "worktree", "add", "-q", "--detach", wt, "origin/v4")
   const arq = path.join(wt, "instagram/fila", `${slug}.json`)
-  const pub = path.join(wt, "public/instagram", slug)
+  const pub = path.join(wt, "instagram/fila", slug)
   if (cancelar && !fs.existsSync(arq)) throw new Error("este post não está na fila.")
   fs.rmSync(pub, { recursive: true, force: true })
   if (cancelar) fs.rmSync(arq)
@@ -78,7 +78,7 @@ try {
     for (const f of item.imagens) fs.copyFileSync(path.join(kit, f), path.join(pub, f))
     fs.writeFileSync(arq, JSON.stringify(item, null, 2) + "\n")
   }
-  git(wt, "add", "-A", "--", "instagram", "public")
+  git(wt, "add", "-A", "--", "instagram")
   if (!git(wt, "diff", "--cached", "--name-only")) throw new Error("nada mudou na fila.")
   git(wt, "commit", "-q", "-m", `instagram: ${cancelar ? "tira da fila" : "agenda"} ${slug}`)
   git(wt, "push", "-q", ...(process.env.ENSAIO === "1" ? ["--dry-run"] : []), "origin", "HEAD:v4")
