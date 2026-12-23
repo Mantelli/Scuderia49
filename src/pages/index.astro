@@ -8,7 +8,7 @@ const [featured, ...rest] = posts
 const recent = rest.slice(0, 6)
 ---
 
-<Base>
+<Base jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: "Scuderia 49", url: Astro.site?.href, inLanguage: "pt-BR" }}>
   <div class="wrap home">
     <p class="edition label">
       <span>Edição nº {String(posts.length).padStart(2, "0")}</span>
@@ -40,7 +40,7 @@ const recent = rest.slice(0, 6)
           </div>
           {rest.length > recent.length && (
             <p class="more">
-              <a class="btn" href="/dossies">
+              <a class="btn" href="/dossies/">
                 Ver todos os dossiês →
               </a>
             </p>
@@ -57,7 +57,7 @@ const recent = rest.slice(0, 6)
           Com paixão. Com opinião. Com a acidez de quem entende que um carro é muito mais do que um meio de transporte:
           é engenharia com alma, defeitos e, ocasionalmente, uma personalidade terrível.
         </p>
-        <a class="btn" href="/sobre">Puxe uma cadeira →</a>
+        <a class="btn" href="/sobre/">Puxe uma cadeira →</a>
       </div>
     </section>
   </div>

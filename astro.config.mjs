@@ -4,13 +4,14 @@ import sitemap from "@astrojs/sitemap"
 import remarkMath from "remark-math"
 import rehypeKatex from "rehype-katex"
 import { unified } from "@astrojs/markdown-remark"
+import { opcoesSitemap } from "./src/lib/busca.mjs"
 import { remarkMoeda } from "./src/lib/remark-moeda.mjs"
 import { remarkObsidian } from "./src/lib/remark-obsidian.mjs"
 
 export default defineConfig({
   site: "https://scuderia49.com.br",
   trailingSlash: "ignore",
-  integrations: [sitemap()],
+  integrations: [sitemap(opcoesSitemap())],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkObsidian, remarkMath, remarkMoeda],

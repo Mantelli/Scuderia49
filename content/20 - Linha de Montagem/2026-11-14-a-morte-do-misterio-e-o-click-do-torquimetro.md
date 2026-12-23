@@ -5,11 +5,14 @@ date: 2026-11-14
 hora: "23:15"
 tags:
   - pensata
+  - motor-k4m
+  - faca-voce-mesmo
   - cultura-automotiva
   - post
 status: Postado
 image: "[[torquimetro-de-estalo.jpg]]"
 imageAlt: Torquímetro de estalo cromado, com cabo recartilhado e soquete de 32 mm encaixado, deitado sobre um piso de pedra
+resumoBusca: "Montar motor já exigiu madrugadas em fóruns e muita fé. Uma crônica sobre experiência, o motor K4M e o click do torquímetro no último parafuso."
 ---
 
 > [!ABSTRACT] O Lead

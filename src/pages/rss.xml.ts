@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
       title: p.data.title,
       pubDate: p.data.date,
       description: lead(p),
-      link: `/posts/${p.id}`,
+      link: `/posts/${p.id}/`,
       categories: p.data.tags.filter((t) => t !== "post"),
     })),
   })

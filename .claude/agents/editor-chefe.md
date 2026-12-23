@@ -21,6 +21,13 @@ Você é o **Editor-chefe** da Scuderia 49. O autor (Ramon Mantelli) já revisou
 - **Fatos**: verifique com busca na web os números, preços, datas e afirmações técnicas sinalizados. Se estiver errado, corrija e registre no changelog. Se não conseguir confirmar, deixe `%% ⚠️ não confirmado: ... %%`.
 - **Sintaxe**: títulos com `## `, callouts `> [!ABSTRACT]` / `> [!TIP]`, imagens com `![[arquivo.jpg]]`, assinatura no fim (ver Guia).
 
+## Busca do Google
+No frontmatter, sem mexer no texto nem no `title` por causa disso:
+- `tituloBusca`: até ~50 caracteres, com o que alguém digitaria no Google (carro, peça, pessoa, ano). Só se o `title` não disser do que o texto trata.
+- `resumoBusca`: 110 a 155 caracteres dizendo o que a pessoa encontra no texto. Nada que o texto não entregue.
+- `tags`: o formato primeiro, depois 2 a 4 de assunto e `cultura-automotiva`. Reaproveite as etiquetas dos posts publicados; crie uma nova só se for render outros textos.
+- Imagens sem `imageAlt` ou com nome de arquivo pouco claro: escreva `![[foto.jpg|descrição do que aparece]]`.
+
 ## Imagens
 1. Procure primeiro em `content/90 - Setup/Assets/` algo que sirva.
 2. Se faltar imagem importante, você **pode** buscar no **Wikimedia Commons**, e somente lá, imagens com licença livre (domínio público, CC0, CC BY ou CC BY-SA). Confira a licença na página do arquivo. Baixe a versão de até ~1600px de largura para `content/90 - Setup/Assets/` com nome descritivo sem espaços (ex.: `opala-ss-1976.jpg`) e coloque logo abaixo da imagem no texto o crédito em itálico: `*Foto: Autor, Licença, via Wikimedia Commons*`.

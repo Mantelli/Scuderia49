@@ -23,6 +23,10 @@ const posts = defineCollection({
     tags: z.array(z.string()).nullish().transform((t) => t ?? []),
     status: z.string().nullish(),
     description: z.string().nullish(),
+    // só para o Google e o compartilhamento: no site continuam valendo o título e o Lead
+    tituloBusca: z.string().nullish(),
+    resumoBusca: z.string().nullish(),
+    atualizado: z.coerce.date().nullish(),
     // capa: "[[foto.jpg]]", "foto.jpg" ou caminho — procurada nas imagens do cofre
     image: z.string().nullish(),
     imageAlt: z.string().nullish(),

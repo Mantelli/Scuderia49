@@ -5,11 +5,16 @@ date: 2026-11-20
 hora: "10:50"
 tags:
   - editorial
+  - automobilismo
+  - formula-1
+  - historia
   - cultura-automotiva
   - post
 status: Postado
 image: "[[chico-landi-bari-1948.jpg]]"
 imageAlt: Foto em preto e branco de Chico Landi pilotando a Ferrari pelas ruas de Bari em 1948, com o público assistindo atrás das grades e outro carro de corrida mais atrás
+tituloBusca: "Chico Landi, o primeiro brasileiro na Fórmula 1"
+resumoBusca: "A história de Chico Landi, o mecânico paulista que venceu em Bari com uma Ferrari em 1948 e marcou os primeiros pontos do Brasil na Fórmula 1."
 ---
 
 > [!ABSTRACT] O Lead

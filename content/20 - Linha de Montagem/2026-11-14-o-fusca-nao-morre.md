@@ -5,11 +5,15 @@ date: 2026-11-14
 hora: "18:25"
 tags:
   - pit-stop
+  - fusca
+  - carros-classicos
   - cultura-automotiva
   - post
 status: Postado
 image: "[[fusca-1300-1972.jpg]]"
 imageAlt: "Fusca 1300 1972 amarelo, com rodas cromadas, estacionado entre carros modernos num estacionamento"
+tituloBusca: "Quanto vale um Fusca Itamar? O Fusca não morre"
+resumoBusca: "Um Fusca Itamar bem cuidado aparece nos classificados por até R$ 80 mil, mais que um Fiat Mobi zero em oferta. E vale cada centavo."
 ---
 > [!ABSTRACT] O Lead
 > Um Fusca Itamar bem cuidado aparece nos classificados por até R$ 80 mil. Um Fiat Mobi zero sai por R$ 72.490, e isso em oferta. Eu sei qual dos dois a família ainda vai estar contando história daqui a 30 anos.

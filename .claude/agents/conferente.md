@@ -15,6 +15,7 @@ Leia o arquivo inteiro e confira cada item. Classifique cada problema como **BLO
 - `slug` presente, em minúsculas, sem acento, só letras, números e hífens, e sem colidir com outro post em `content/20 - Linha de Montagem/`. (BLOQUEIO)
 - `tags` com o formato (`editorial`, `pensata` ou `pit-stop`) e pelo menos uma de assunto. (AVISO)
 - `image`: se preenchido, o arquivo existe no cofre e `imageAlt` está preenchido. (BLOQUEIO se a imagem não existir; AVISO sem `imageAlt`)
+- `resumoBusca` preenchido (até ~155 caracteres) e fiel ao texto. (AVISO)
 
 **Conteúdo**
 - Existe um Lead (`> [!ABSTRACT]`) com texto, ou, num Pit Stop, um primeiro parágrafo forte. (BLOQUEIO se o Lead estiver vazio)

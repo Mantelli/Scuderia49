@@ -16,7 +16,7 @@ const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       {
         tags.map(([t, n], i) => (
           <li>
-            <a class="bay" href={`/garagem/${t}`}>
+            <a class="bay" href={`/garagem/${t}/`}>
               <span class="bay-number label">Vaga {String(i + 1).padStart(2, "0")}</span>
               <span class="bay-name">{tagLabel(t)}</span>
               <span class="bay-count label">

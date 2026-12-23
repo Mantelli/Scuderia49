@@ -4,10 +4,14 @@ slug: o-que-aconteceu-com-os-motoristas
 date: 2026-08-02
 tags:
   - editorial
+  - suv
+  - peruas
   - cultura-automotiva
   - post
 status: Postado
 image: ""
+tituloBusca: "SUV compacto vale a pena? O que houve com os motoristas"
+resumoBusca: "Por que a gente paga cada vez mais caro por carros piores? Uma opinião ácida sobre SUVs compactos, acabamento pobre e o fim das peruas."
 ---
 > [!ABSTRACT] O Lead
 > O motorista moderno trocou a engenharia, a dinâmica de chassi e o prazer de dirigir por telas brilhantes e caixas de sapato levantadas. Como a indústria nos convenceu a pagar uma fortuna por carros cada vez piores?
