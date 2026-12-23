@@ -102,6 +102,7 @@ Todo push na branch `v4` roda `.github/workflows/deploy.yml`, que gera o site e 
 - Antes de postar, o robô procura no Buffer um post com o endereço do texto, para não postar em dobro. O que foi postado à mão, fora do Buffer, ele não enxerga.
 - Depois de 3 erros, ou mais de 24 h de atraso, o item fica parado até ser agendado de novo.
 - Para conferir a chave sem publicar: Actions → Instagram → Run workflow → `testar`.
+- `/numeros` mostra alcance, envios, salvamentos e seguidores de cada post. O robô lê no Buffer e devolve criptografado com `instagram/numeros.pub.pem`, porque o log do GitHub é público. A chave que abre e o histórico ficam no cofre privado.
 
 ### Publicação automática a partir do cofre
 
