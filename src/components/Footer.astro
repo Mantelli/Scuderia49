@@ -1,4 +1,6 @@
 ---
+import { INSTAGRAM } from "../lib/redes"
+
 const year = new Date().getFullYear()
 ---
 
@@ -11,6 +13,7 @@ const year = new Date().getFullYear()
       <li><a href="/dossies/">Dossiês</a></li>
       <li><a href="/garagem/">Garagem</a></li>
       <li><a href="/sobre/">Sobre</a></li>
+      <li><a href={INSTAGRAM.url} rel="me">Instagram</a></li>
       <li><a href="/rss.xml">RSS</a></li>
     </ul>
     <p class="label">© {year} Ramon Mantelli · Scuderia 49</p>
