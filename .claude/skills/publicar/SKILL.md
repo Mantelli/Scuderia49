@@ -26,5 +26,5 @@ O autor ter digitado `/publicar` é a autorização para enviar **este post** pa
 3. **Chame o agente `conferente`** com o caminho completo do arquivo.
 4. **Sincronize de novo**: `scripts/cofre-nuvem.sh`. Só responda ao autor depois disso.
 5. **Responda**:
-   - Publicado: título, link `https://scuderia49.com.br/posts/<slug>/`, avisos restantes e "o site atualiza em cerca de 1 minuto".
+   - Publicado: título, link `https://scuderia49.com.br/posts/<slug>/`, avisos restantes e "o site atualiza em cerca de 1 minuto". Ofereça o `/instagram` para o carrossel; o `/publicar` não autoriza postar lá.
    - Bloqueado: a lista de bloqueios e como resolver (também ficou registrada no topo do arquivo, num comentário 🏁).

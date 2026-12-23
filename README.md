@@ -94,6 +94,15 @@ npm run check    # checagem de tipos
 
 Todo push na branch `v4` roda `.github/workflows/deploy.yml`, que gera o site e publica no GitHub Pages.
 
+### Instagram
+
+`/instagram` mostra o carrossel ao autor e, com o ok, põe na fila (`instagram/fila/`). O workflow `instagram.yml` roda a cada meia hora, publica o que venceu pela API oficial da Meta e registra em `instagram/publicados/`. Os horários do GitHub podem atrasar alguns minutos.
+
+- A chave fica no segredo `IG_TOKEN` do repositório. O robô a renova toda semana e guarda a nova em `instagram/chave.json`, cifrada com a original.
+- Antes de postar, ele procura o endereço do texto nas legendas do perfil, para nunca postar em dobro.
+- Depois de 3 erros, ou mais de 24 h de atraso, o item fica parado até ser agendado de novo.
+- Para conferir a chave sem publicar: Actions → Instagram → Run workflow → `testar`.
+
 ### Publicação automática a partir do cofre
 
 Um timer do systemd neste PC roda `scripts/publicar-cofre.sh` a cada 2 minutos. Quando algo muda em `20 - Linha de Montagem`, `90 - Setup/Assets` ou `index.md`, o script:

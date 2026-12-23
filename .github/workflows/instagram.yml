@@ -1,0 +1,55 @@
+name: Instagram
+
+# Publica os carrosséis que o autor aprovou (instagram/fila) e renova a chave.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  push:
+    branches: [v4]
+    paths: ["instagram/fila/*.json"]
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: testar só confere a chave; publicar roda a fila
+        type: choice
+        options: [testar, publicar]
+        default: testar
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    if: github.repository == 'Mantelli/Scuderia49'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rodar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          ACAO: ${{ inputs.acao }}
+        run: node scripts/instagram-publicar.mjs "$ACAO"
+      - name: Guardar o resultado
+        if: always()
+        run: |
+          git add -A -- instagram public
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "instagram: atualiza a fila"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:v4 && exit 0
+            sleep 5
+            git pull -q --rebase origin v4
+          done
+          exit 1
