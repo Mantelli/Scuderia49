@@ -14,6 +14,7 @@ import {
   kicker,
   type Post,
 } from "../../lib/posts"
+import { INSTAGRAM } from "../../lib/redes"
 
 export async function getStaticPaths() {
   const posts = await getPosts()
@@ -52,7 +53,7 @@ const article = {
   dateModified: (atualizado ?? date).toISOString(),
   inLanguage: "pt-BR",
   author: { "@type": "Person", name: "Ramon Mantelli", url: abs("/sobre/") },
-  publisher: { "@type": "Organization", name: "Scuderia 49", url: abs("/"), logo: { "@type": "ImageObject", url: abs("/apple-touch-icon.png") } },
+  publisher: { "@type": "Organization", name: "Scuderia 49", url: abs("/"), sameAs: [INSTAGRAM.url], logo: { "@type": "ImageObject", url: abs("/apple-touch-icon.png") } },
   mainEntityOfPage: url,
   keywords: tags.map(tagLabel).join(", "),
 }
@@ -116,6 +117,11 @@ const jsonLd = [article, breadcrumb]
             </p>
           )
         }
+
+        <p class="follow">
+          <span>A conversa continua no Instagram.</span>
+          <a class="btn" href={INSTAGRAM.url}>Seguir {INSTAGRAM.usuario} →</a>
+        </p>
 
         <nav class="pager" aria-label="Outros dossiês">
           {
@@ -226,6 +232,19 @@ const jsonLd = [article, breadcrumb]
   }
   .post-tags .label {
     margin-right: 0.3rem;
+  }
+
+  .follow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 1.5rem;
+    margin: 0 0 2.5rem;
+    font-style: italic;
+  }
+  .follow .btn {
+    font-style: normal;
   }
 
   .pager {

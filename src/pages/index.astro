@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro"
 import PostCard from "../components/PostCard.astro"
 import { getPosts, dossieNumber } from "../lib/posts"
+import { INSTAGRAM } from "../lib/redes"
 
 const posts = await getPosts()
 const [featured, ...rest] = posts
@@ -57,7 +58,10 @@ const recent = rest.slice(0, 6)
           Com paixão. Com opinião. Com a acidez de quem entende que um carro é muito mais do que um meio de transporte:
           é engenharia com alma, defeitos e, ocasionalmente, uma personalidade terrível.
         </p>
-        <a class="btn" href="/sobre/">Puxe uma cadeira →</a>
+        <div class="manifesto-links">
+          <a class="btn" href="/sobre/">Puxe uma cadeira →</a>
+          <a class="btn" href={INSTAGRAM.url}>Siga no Instagram →</a>
+        </div>
       </div>
     </section>
   </div>
@@ -151,6 +155,12 @@ const recent = rest.slice(0, 6)
     max-width: 36rem;
     margin: 0 auto 1.75rem;
     color: #d9cfb6;
+  }
+  .manifesto-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
   }
   .manifesto .btn {
     box-shadow: 3px 3px 0 var(--gold);
