@@ -15,6 +15,7 @@ Como ler:
 - Compare posts com idade parecida: post de um dia ainda está crescendo. O Buffer atualiza uma vez por dia e para 30 dias depois do post.
 - Um zero pode ser número que o Instagram não informou.
 - Com menos de 4 a 6 posts, diga que é cedo e não tire regra.
-- O robô só vê o que saiu pelo Buffer. Total de seguidores, público e horários ficam no Painel profissional do app: peça um print se fizer falta.
+- Compare Reel com Reel e feed com feed. Seguidores ganhos só vêm nos posts de feed.
+- O Buffer também trouxe os posts de set/out de 2025, de antes dele: são a linha de base. Total de seguidores, público e horários ficam no Painel profissional do app: peça um print se fizer falta.
 
 O repositório é público: **nunca** ponha números em commit, PR, issue ou log. Este comando só lê; para postar, use `/instagram`.
