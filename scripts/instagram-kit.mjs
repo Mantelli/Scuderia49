@@ -9,6 +9,7 @@
 //   node scripts/instagram-kit.mjs <slug> --fotos a.jpg,b.jpg   -> escolhe as fotos do miolo
 //   --capa foto.jpg     capa do carrossel, quando o post não tem ou quando outra fica melhor
 //   --capitulo 2        para séries: "Capítulo 2" no lugar de "Dossiê Nº 07" (na capa e na legenda)
+//   --rotulo "De volta" qualquer outra chamada no lugar de "Dossiê Nº 07"
 //   --refazer-legenda   sobrescreve legenda.txt (por padrão ela é preservada se já existir,
 //                       para não apagar ajustes feitos à mão)
 
@@ -106,7 +107,7 @@ const footer = (page, total, dark = false) =>
     h("div", { alignItems: "center", gap: 16 }, img(BRASAO, { width: 56, height: 56 }), "SCUDERIA 49"),
     h("div", {}, page === 1 ? "ARRASTA »" : `${page}/${total}`))
 
-const rotulo = (p) => (p.capitulo ? `Capítulo ${p.capitulo}` : `${p.kind} Nº ${p.number}`)
+const rotulo = (p) => p.chamada || `${p.kind} Nº ${p.number}`
 const titleSize = (t) => (t.length > 60 ? 64 : t.length > 40 ? 76 : 90)
 const textSize = (t) => (t.length > 420 ? 42 : t.length > 300 ? 48 : t.length > 200 ? 54 : 60)
 
@@ -228,14 +229,14 @@ const opts = { refazerLegenda: args.includes("--refazer-legenda") }
 const fi = args.indexOf("--fotos")
 if (fi >= 0) opts.fotos = args[fi + 1].split(",").map((s) => s.trim())
 const valor = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null)
-const COM_VALOR = ["--fotos", "--capa", "--capitulo"]
+const COM_VALOR = ["--fotos", "--capa", "--capitulo", "--rotulo"]
 const slugs = args.filter((a, i) => !a.startsWith("--") && !COM_VALOR.includes(args[i - 1]))
 const posts = publishedPosts()
 const chosen = slugs.length ? posts.filter((p) => slugs.includes(p.slug)) : posts
 if (!chosen.length) { console.error("Nenhum post encontrado para:", slugs.join(", ")); process.exit(1) }
-if ((valor("--capa") || valor("--capitulo")) && slugs.length !== 1) { console.error("--capa e --capitulo valem para um post só."); process.exit(1) }
+if ((valor("--capa") || valor("--capitulo") || valor("--rotulo")) && slugs.length !== 1) { console.error("--capa, --capitulo e --rotulo valem para um post só."); process.exit(1) }
 for (const p of chosen) {
   p.coverFile = valor("--capa") ?? p.coverFile
-  p.capitulo = valor("--capitulo")
+  p.chamada = valor("--rotulo") ?? (valor("--capitulo") ? `Capítulo ${valor("--capitulo")}` : null)
   await buildKit(p, opts)
 }
