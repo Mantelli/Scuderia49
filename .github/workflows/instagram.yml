@@ -10,21 +10,21 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: testar só confere a chave e a conta; publicar roda a fila
+        description: testar só confere a chave e a conta; publicar roda a fila; numeros lê os resultados (criptografados)
         type: choice
-        options: [testar, publicar]
+        options: [testar, publicar, numeros]
         default: testar
 
 permissions:
   contents: write
 
 concurrency:
-  group: instagram
+  group: instagram${{ inputs.acao == 'numeros' && '-numeros' || '' }}
   cancel-in-progress: false
 
 jobs:
   instagram:
-    if: github.repository == 'Mantelli/Scuderia49'
+    if: github.repository == 'Mantelli/Scuderia49' && inputs.acao != 'numeros'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -53,3 +53,19 @@ jobs:
             git pull -q --rebase origin v4
           done
           exit 1
+
+  numeros:
+    if: github.repository == 'Mantelli/Scuderia49' && inputs.acao == 'numeros'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ler
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node scripts/instagram-publicar.mjs numeros

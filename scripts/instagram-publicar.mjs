@@ -4,9 +4,11 @@
 //
 //   node scripts/instagram-publicar.mjs           publica a fila
 //   node scripts/instagram-publicar.mjs testar    confere a chave, a conta e o envio de imagem; não publica nada
+//   node scripts/instagram-publicar.mjs numeros   lê os números dos posts e imprime criptografado (quem abre é instagram-numeros.mjs)
 //
 // BUFFER_API_KEY vem dos segredos do GitHub e nunca é impressa.
 
+import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -125,14 +127,48 @@ async function publicar(item, c) {
   return acompanhar(createPost.post)
 }
 
+/** Números de cada post já enviado. */
+async function numeros(c) {
+  const lista = []
+  let after = null
+  do {
+    const { posts } = await api(
+      `query Numeros($org: OrganizationId!, $canal: ChannelId!, $after: String) {
+        posts(first: 100, after: $after, input: { organizationId: $org, filter: { status: [sent], channelIds: [$canal] } }) {
+          edges { node { id text sentAt externalLink metricsUpdatedAt metrics { type value } } } pageInfo { hasNextPage endCursor }
+        }
+      }`,
+      { org: c.org, canal: c.id, after },
+    )
+    for (const { node: n } of posts.edges) {
+      const [titulo] = (n.text ?? "").split("\n")
+      lista.push({ id: n.id, titulo, slug: n.text?.match(/\/posts\/([^/\s]+)\//)?.[1] ?? null, em: n.sentAt, link: n.externalLink ?? null, atualizado: n.metricsUpdatedAt ?? null, numeros: n.metrics ? Object.fromEntries(n.metrics.map((m) => [m.type, m.value])) : null })
+    }
+    after = posts.pageInfo.hasNextPage ? posts.pageInfo.endCursor : null
+  } while (after)
+  return { conta: c.name, lido: new Date().toISOString(), posts: lista }
+}
+
+/** O log deste repositório é público: só sai o que a chave privada do cofre consegue abrir. */
+function trancar(dados) {
+  const publica = fs.readFileSync(path.join(RAIZ, "instagram/numeros.pub.pem"))
+  const k = crypto.randomBytes(32)
+  const iv = crypto.randomBytes(12)
+  const cifra = crypto.createCipheriv("aes-256-gcm", k, iv)
+  const corpo = Buffer.concat([cifra.update(JSON.stringify(dados)), cifra.final()])
+  return [crypto.publicEncrypt({ key: publica, oaepHash: "sha256" }, k), iv, cifra.getAuthTag(), corpo].map((b) => b.toString("base64")).join(".")
+}
+
 async function principal() {
   const itens = fs.readdirSync(FILA).filter((f) => f.endsWith(".json")).map((f) => ({ arq: path.join(FILA, f), ...lerJson(path.join(FILA, f)) }))
   const vencidos = itens.filter((i) => !i.parado && Date.parse(i.quando) <= Date.now()).sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando))
   const testar = process.argv[2] === "testar"
+  const lerNumeros = process.argv[2] === "numeros"
   if (!chave) {
-    if (vencidos.length || testar) throw new Error("falta o segredo BUFFER_API_KEY no GitHub.")
+    if (vencidos.length || testar || lerNumeros) throw new Error("falta o segredo BUFFER_API_KEY no GitHub.")
     return console.log("BUFFER_API_KEY ainda não foi configurada; nada a fazer.")
   }
+  if (lerNumeros) return console.log(`NUMEROS:${trancar(await numeros(await conta()))}`)
   if (testar) {
     const c = await conta()
     await jaNoBuffer("teste", c)
