@@ -7,6 +7,9 @@
 //   node scripts/instagram-kit.mjs                 -> todos os posts publicados
 //   node scripts/instagram-kit.mjs <slug> [...]    -> só esses
 //   node scripts/instagram-kit.mjs <slug> --fotos a.jpg,b.jpg   -> escolhe as fotos do miolo
+//   --capa foto.jpg     capa do carrossel, quando o post não tem ou quando outra fica melhor
+//   --capitulo 2        para séries: "Capítulo 2" no lugar de "Dossiê Nº 07" (na capa e na legenda)
+//   --rotulo "De volta" qualquer outra chamada no lugar de "Dossiê Nº 07"
 //   --refazer-legenda   sobrescreve legenda.txt (por padrão ela é preservada se já existir,
 //                       para não apagar ajustes feitos à mão)
 
@@ -64,6 +67,8 @@ function readPost(file) {
   const body = m[2].replace(/%%[\s\S]*?%%/g, "")
   const lead = (body.match(/> \[!ABSTRACT\][^\n]*\n((?:>.*\n?)+)/) || [])[1]
   let leadText = lead ? lead.split("\n").map((l) => l.replace(/^>\s?/, "")).join(" ").replace(/\s+/g, " ").trim() : ""
+  // Itálico e negrito do Markdown não existem na imagem nem na legenda.
+  leadText = leadText.replace(/(\*\*|__)(.+?)\1/g, "$2").replace(/(?<![\p{L}\p{N}])([*_])(\S(?:.*?\S)?)\1(?![\p{L}\p{N}])/gu, "$2")
   // Espaços que não quebram linha ("R$ 80 mil" fica junto).
   leadText = leadText.replace(/R\$ /g, "R$\u00a0").replace(/(\d) (mil|milhões|km|cv|kg)\b/g, "$1\u00a0$2")
   const headings = [...body.matchAll(/^## (.+)$/gm)].map((x) => x[1].replace(/[*_"]/g, "").trim())
@@ -102,6 +107,7 @@ const footer = (page, total, dark = false) =>
     h("div", { alignItems: "center", gap: 16 }, img(BRASAO, { width: 56, height: 56 }), "SCUDERIA 49"),
     h("div", {}, page === 1 ? "ARRASTA »" : `${page}/${total}`))
 
+const rotulo = (p) => p.chamada || `${p.kind} Nº ${p.number}`
 const titleSize = (t) => (t.length > 60 ? 64 : t.length > 40 ? 76 : 90)
 const textSize = (t) => (t.length > 420 ? 42 : t.length > 300 ? 48 : t.length > 200 ? 54 : 60)
 
@@ -115,7 +121,7 @@ async function slideCover(p, total) {
           checker(2)),
     tricolor(16),
     h("div", { flexDirection: "column", flex: 1, padding: "40px 64px 0", gap: 18 },
-      kicker(`${p.kind} Nº ${p.number}`),
+      kicker(rotulo(p)),
       h("div", { fontFamily: "Display", fontSize: titleSize(p.title), lineHeight: 1.05, color: C.ink }, p.title),
       p.subtitle ? h("div", { fontFamily: "Literata", fontStyle: "italic", fontSize: 32, color: C.inkSoft, lineHeight: 1.3 }, p.subtitle) : null),
     footer(1, total))
@@ -180,7 +186,7 @@ function caption(p) {
   for (const t of p.tags) for (const x of TAG_HASH[t] ?? [t.replace(/-./g, (s) => s[1].toUpperCase()).replace(/^./, (s) => s.toUpperCase())]) hashes.add(x)
   hashes.add("HistoriaAutomotiva")
   return [
-    `${p.kind} Nº ${p.number} · ${p.title}`,
+    `${rotulo(p)} · ${p.title}`,
     "",
     p.leadText,
     "",
@@ -222,8 +228,15 @@ const args = process.argv.slice(2)
 const opts = { refazerLegenda: args.includes("--refazer-legenda") }
 const fi = args.indexOf("--fotos")
 if (fi >= 0) opts.fotos = args[fi + 1].split(",").map((s) => s.trim())
-const slugs = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--fotos")
+const valor = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null)
+const COM_VALOR = ["--fotos", "--capa", "--capitulo", "--rotulo"]
+const slugs = args.filter((a, i) => !a.startsWith("--") && !COM_VALOR.includes(args[i - 1]))
 const posts = publishedPosts()
 const chosen = slugs.length ? posts.filter((p) => slugs.includes(p.slug)) : posts
 if (!chosen.length) { console.error("Nenhum post encontrado para:", slugs.join(", ")); process.exit(1) }
-for (const p of chosen) await buildKit(p, opts)
+if ((valor("--capa") || valor("--capitulo") || valor("--rotulo")) && slugs.length !== 1) { console.error("--capa, --capitulo e --rotulo valem para um post só."); process.exit(1) }
+for (const p of chosen) {
+  p.coverFile = valor("--capa") ?? p.coverFile
+  p.chamada = valor("--rotulo") ?? (valor("--capitulo") ? `Capítulo ${valor("--capitulo")}` : null)
+  await buildKit(p, opts)
+}
