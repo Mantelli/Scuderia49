@@ -4,10 +4,14 @@ slug: a-era-de-ouro-do-k7
 date: 2026-04-25
 tags:
   - editorial
+  - som-automotivo
+  - nostalgia
   - cultura-automotiva
   - post
 status: Postado
 image: ""
+tituloBusca: "Toca-fitas automotivo: Nakamichi TD-1200, TKR e Tojo"
+resumoBusca: "A história do toca-fitas no carro: a origem do K7, o Nakamichi TD-1200 e seu azimute automático, o TKR Cara Preta e o equalizador Tojo."
 ---
 
 > [!ABSTRACT] O Lead

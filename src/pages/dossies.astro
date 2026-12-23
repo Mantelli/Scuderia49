@@ -29,7 +29,7 @@ const byYear = Map.groupBy(posts, (p) => p.data.date.getUTCFullYear())
                     {dossieNumber(p, posts)}
                   </span>
                   <div class="item-body">
-                    <a class="item-title" href={`/posts/${p.id}`}>
+                    <a class="item-title" href={`/posts/${p.id}/`}>
                       {p.data.title}
                     </a>
                     <p class="item-lead">{lead(p)}</p>

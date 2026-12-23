@@ -4,10 +4,15 @@ slug: anatomia-de-um-fracasso-parte-1
 date: 2026-04-21
 tags:
   - editorial
+  - megane
+  - faca-voce-mesmo
+  - peruas
   - cultura-automotiva
   - post
 status: Postado
 image: ""
+tituloBusca: "Megane Grand Tour 2011: compra, velas e freios em casa"
+resumoBusca: "Por que comprar uma Renault Megane Grand Tour 2011, quanto deu o primeiro orçamento e como foi trocar velas, discos e pastilhas de freio em casa."
 ---
 
 > [!ABSTRACT] O Lead

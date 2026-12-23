@@ -6,11 +6,11 @@ import ThemeToggle from "./ThemeToggle.astro"
 const path = Astro.url.pathname.replace(/\/$/, "") || "/"
 const links = [
   { href: "/", label: "Início" },
-  { href: "/dossies", label: "Dossiês" },
-  { href: "/garagem", label: "Garagem" },
-  { href: "/sobre", label: "Sobre" },
+  { href: "/dossies/", label: "Dossiês" },
+  { href: "/garagem/", label: "Garagem" },
+  { href: "/sobre/", label: "Sobre" },
 ]
-const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href))
+const isActive = (href: string) => (href === "/" ? path === "/" : `${path}/`.replace(/\/+$/, "/").startsWith(href))
 const isHome = path === "/"
 ---
 

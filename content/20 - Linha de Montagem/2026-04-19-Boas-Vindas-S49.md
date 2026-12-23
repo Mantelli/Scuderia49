@@ -8,6 +8,8 @@ tags:
   - post
 status: Postado
 image: ""
+tituloBusca: "Boas-vindas a um blog de cultura automotiva"
+resumoBusca: "Um blog brasileiro sobre carros, feito em Chapecó: histórias do mundo automotivo, projetos de garagem, opinião forte e humor ácido."
 ---
 
 > [!ABSTRACT] 

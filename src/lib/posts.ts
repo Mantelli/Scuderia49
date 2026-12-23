@@ -75,4 +75,13 @@ export const formatDate = (d: Date) => fmt.format(d).replace(/\./g, "").replace(
 /** Tags editoriais (a tag técnica "post" fica de fora). */
 export const visibleTags = (post: Post) => post.data.tags.filter((t) => t !== "post")
 
-export const tagLabel = (t: string) => t.replace(/-/g, " ")
+const TAG_LABELS: Record<string, string> = {
+  "faca-voce-mesmo": "faça você mesmo",
+  "carros-classicos": "carros clássicos",
+  "formula-1": "Fórmula 1",
+  historia: "história",
+  megane: "Renault Megane",
+  "motor-k4m": "motor K4M",
+  suv: "SUV",
+}
+export const tagLabel = (t: string) => TAG_LABELS[t] ?? t.replace(/-/g, " ")

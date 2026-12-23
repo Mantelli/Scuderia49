@@ -10,7 +10,7 @@ interface Props {
 const { post, number, featured = false } = Astro.props
 const { title, date, imageAlt } = post.data
 const image = cover(post)
-const href = `/posts/${post.id}`
+const href = `/posts/${post.id}/`
 const Heading = featured ? "h2" : "h3"
 ---
 
@@ -35,7 +35,7 @@ const Heading = featured ? "h2" : "h3"
   <p class="card-lead">{lead(post)}</p>
   <div class="card-foot">
     <span class="tags">
-      {visibleTags(post).map((t) => <a class="stamp" href={`/garagem/${t}`}>{tagLabel(t)}</a>)}
+      {visibleTags(post).slice(0, 3).map((t) => <a class="stamp" href={`/garagem/${t}/`}>{tagLabel(t)}</a>)}
     </span>
     {featured && <a class="btn" href={href} aria-hidden="true" tabindex="-1">Ler o dossiê →</a>}
   </div>

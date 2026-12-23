@@ -5,11 +5,16 @@ date: 2026-11-14
 hora: "23:39"
 tags:
   - editorial
+  - megane
+  - motor-k4m
+  - faca-voce-mesmo
   - cultura-automotiva
   - post
 status: Postado
 image: "[[lizzie-desmontada-na-garagem.jpg]]"
 imageAlt: A Megane Grand Tour preta na garagem, sem para-choque e sem faróis, com a frente toda desmontada e um papelão no chão embaixo do motor
+tituloBusca: "Motor K4M: comando riscado e a troca do cabeçote"
+resumoBusca: "Falta de pressão de óleo, comandos e mancais riscados: como uma Megane Grand Tour com orçamento de R$ 15 mil ganhou outro cabeçote e voltou a ligar."
 ---
 
 > [!ABSTRACT] O Lead

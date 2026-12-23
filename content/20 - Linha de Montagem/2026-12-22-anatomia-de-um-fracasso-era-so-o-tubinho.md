@@ -4,12 +4,17 @@ slug: anatomia-de-um-fracasso-era-so-o-tubinho
 date: 2026-12-22
 hora: "15:52"
 tags:
-  - post
   - editorial
+  - megane
+  - motor-k4m
+  - faca-voce-mesmo
   - cultura-automotiva
+  - post
 status: Postado
 image: "[[era-so-o-tubinho-lizzie-polida.jpg]]"
 imageAlt: A Megane Grand Tour preta, polida, vista de frente e de lado num estacionamento
+tituloBusca: "Entrada falsa de ar no K4M: o tubo do servofreio"
+resumoBusca: "Motor acelerado e pedal de freio duro: a entrada falsa de ar da Megane era o tubo do servofreio solto. O conserto custou zero reais."
 ---
 
 > [!ABSTRACT] O Lead

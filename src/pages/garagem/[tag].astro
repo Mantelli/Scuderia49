@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro"
 import PageHeader from "../../components/PageHeader.astro"
 import PostCard from "../../components/PostCard.astro"
+import { MIN_POSTS_POR_ETIQUETA } from "../../lib/busca.mjs"
 import { getPosts, dossieNumber, visibleTags, tagLabel, type Post } from "../../lib/posts"
 
 export async function getStaticPaths() {
@@ -22,7 +23,7 @@ const { tag, posts, tagged } = Astro.props
 const name = tagLabel(tag)
 ---
 
-<Base title={`Etiqueta: ${name}`} description={`Dossiês da Scuderia 49 arquivados em “${name}”.`}>
+<Base title={`Etiqueta: ${name}`} description={`Dossiês da Scuderia 49 arquivados em “${name}”.`} noindex={tagged.length < MIN_POSTS_POR_ETIQUETA}>
   <div class="wrap">
     <PageHeader
       kicker="Etiqueta"
@@ -32,7 +33,7 @@ const name = tagLabel(tag)
     <div class="grid">
       {tagged.map((p) => <PostCard post={p} number={dossieNumber(p, posts)} />)}
     </div>
-    <p class="back"><a href="/garagem">← Voltar para a garagem</a></p>
+    <p class="back"><a href="/garagem/">← Voltar para a garagem</a></p>
   </div>
 </Base>
 
