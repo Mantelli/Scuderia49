@@ -1,6 +1,7 @@
 name: Instagram
 
-# Publica pelo Buffer os carrosséis que o autor aprovou (instagram/fila).
+# Entrega ao Buffer, com hora marcada, os carrosséis que o autor aprovou (instagram/fila).
+# O schedule só confere se saíram: ele atrasa horas, por isso não publica nada.
 on:
   schedule:
     - cron: "11,41 * * * *"
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: testar só confere a chave e a conta; publicar roda a fila; numeros lê os resultados (criptografados)
+        description: testar só confere a chave e a conta; publicar entrega a fila ao Buffer; numeros lê os resultados (criptografados)
         type: choice
         options: [testar, publicar, numeros]
         default: testar

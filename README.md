@@ -96,7 +96,7 @@ Todo push na branch `v4` roda `.github/workflows/deploy.yml`, que gera o site e 
 
 ### Instagram
 
-`/instagram` mostra o carrossel ao autor e, com o ok, põe na fila (`instagram/fila/`). O workflow `instagram.yml` roda a cada meia hora, publica pelo [Buffer](https://buffer.com) o que venceu e registra em `instagram/publicados/`. Os horários do GitHub podem atrasar alguns minutos.
+`/instagram` mostra o carrossel ao autor e, com o ok, põe na fila (`instagram/fila/`). O workflow `instagram.yml` entrega na mesma hora ao [Buffer](https://buffer.com), que publica no horário marcado. Depois ele confere e registra em `instagram/publicados/`; o agendador do GitHub atrasa, mas isso só atrasa o registro.
 
 - A chave do Buffer fica no segredo `BUFFER_API_KEY` do repositório. Ela vale no máximo 1 ano e o Buffer avisa por e-mail antes de vencer; aí é só criar outra e trocar o segredo.
 - Antes de postar, o robô procura no Buffer um post com o endereço do texto, para não postar em dobro. O que foi postado à mão, fora do Buffer, ele não enxerga.
