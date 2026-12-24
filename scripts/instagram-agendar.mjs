@@ -27,7 +27,7 @@ const naV4 = (dir) => git(ROOT, "ls-tree", "--name-only", "origin/v4", `${dir}/`
 
 if (slug === "lista") {
   const fila = naV4("instagram/fila").sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando))
-  for (const i of fila) console.log(`${i.parado ? "PARADO" : "na fila"} · ${hora(i.quando)} · ${i.slug}${i.erro ? ` · ${i.erro}` : ""}`)
+  for (const i of fila) console.log(`${i.cancelar ? "cancelando" : i.parado ? "PARADO" : i.buffer ? "agendado no Buffer" : "esperando o robô"} · ${hora(i.quando)} · ${i.slug}${i.erro ? ` · ${i.erro}` : ""}`)
   for (const i of naV4("instagram/publicados")) console.log(`postado · ${hora(i.em)} · ${i.slug} · ${i.link ?? ""}`)
   if (!fila.length) console.log("Fila vazia.")
   process.exit(0)
@@ -70,9 +70,9 @@ try {
   const arq = path.join(wt, "instagram/fila", `${slug}.json`)
   const pub = path.join(wt, "instagram/fila", slug)
   if (cancelar && !fs.existsSync(arq)) throw new Error("este post não está na fila.")
-  fs.rmSync(pub, { recursive: true, force: true })
-  if (cancelar) fs.rmSync(arq)
+  if (cancelar) fs.writeFileSync(arq, JSON.stringify({ ...JSON.parse(fs.readFileSync(arq, "utf8")), cancelar: true }, null, 2) + "\n") // o robô tira do Buffer e apaga
   else {
+    fs.rmSync(pub, { recursive: true, force: true })
     fs.mkdirSync(pub, { recursive: true })
     fs.mkdirSync(path.dirname(arq), { recursive: true })
     for (const f of item.imagens) fs.copyFileSync(path.join(kit, f), path.join(pub, f))
@@ -80,10 +80,10 @@ try {
   }
   git(wt, "add", "-A", "--", "instagram")
   if (!git(wt, "diff", "--cached", "--name-only")) throw new Error("nada mudou na fila.")
-  git(wt, "commit", "-q", "-m", `instagram: ${cancelar ? "tira da fila" : "agenda"} ${slug}`)
+  git(wt, "commit", "-q", "-m", `instagram: ${cancelar ? "cancela" : "agenda"} ${slug}`)
   git(wt, "push", "-q", ...(process.env.ENSAIO === "1" ? ["--dry-run"] : []), "origin", "HEAD:v4")
   const fim = process.env.ENSAIO === "1" ? " (ensaio: nada foi enviado)" : ""
-  console.log(cancelar ? `Tirado da fila: ${slug}${fim}` : `Na fila: ${slug}, ${item.imagens.length} imagens, ${quando === "agora" ? "agora" : hora(item.quando)}${fim}`)
+  console.log(cancelar ? `Cancelamento enviado: ${slug}${fim}. Confira com "lista" em um minuto: só vale quando ele sumir da fila.` : `Na fila: ${slug}, ${item.imagens.length} imagens, ${quando === "agora" ? "agora" : hora(item.quando)}${fim}`)
 } catch (e) {
   console.error(`ERRO: ${e.stderr?.toString().trim() || e.message}`)
   process.exitCode = 1

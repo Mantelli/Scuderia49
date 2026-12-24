@@ -8,7 +8,7 @@ argument-hint: "[parte do nome do post] [agora | dia e hora | cancelar] ou lista
 
 Pedido: `$ARGUMENTS`
 
-Quem publica é o GitHub (`.github/workflows/instagram.yml`), pelo Buffer. Ele olha a fila a cada meia hora, mais ou menos. Aqui você só prepara e põe na fila.
+Quem publica é o GitHub (`.github/workflows/instagram.yml`), pelo Buffer. Assim que você envia, ele entrega o post ao Buffer com a hora marcada, e o Buffer publica na hora. O agendador do GitHub só confere depois. Aqui você só prepara e põe na fila.
 
 1. Rode `scripts/cofre-nuvem.sh` (veja `/publicar` se der erro).
 2. Pedido de `lista`: rode `node scripts/instagram-agendar.mjs lista` e resuma. Pare aqui.
@@ -18,7 +18,7 @@ Quem publica é o GitHub (`.github/workflows/instagram.yml`), pelo Buffer. Ele o
 6. **Mostre ao autor** as imagens (ferramenta de enviar arquivos) e a legenda inteira, diga o dia e a hora, e **pergunte se pode**. Sugestão de horário: terça, quinta ou sábado ao meio-dia.
 7. **Só com um "sim" claro a este carrossel e a este horário**, rode `node scripts/instagram-agendar.mjs <slug> agora` ou `<slug> AAAA-MM-DDTHH:MM` (horário de Brasília). O sim vale para um post só e autoriza o envio da fila para a `v4`.
    - Mudou imagem ou legenda depois do ok: mostre de novo.
-   - Para tirar da fila: `<slug> cancelar`.
-8. Rode `scripts/cofre-nuvem.sh` de novo e responda com o horário combinado, avisando que pode atrasar alguns minutos.
+   - Para tirar da fila: `<slug> cancelar`. Confirme com `lista` que sumiu antes de dizer que cancelou.
+8. Rode `scripts/cofre-nuvem.sh` de novo e confira com `lista`, em um minuto, se está `agendado no Buffer`. Só então responda com o horário combinado. Se continuar `esperando o robô`, veja a execução do workflow. O Buffer grátis guarda até 10 posts agendados.
 
 Regras: nunca peça nem aceite a chave do Buffer na conversa; ela mora no segredo `BUFFER_API_KEY` do GitHub. Nunca chame a API do Buffer daqui. Se o robô parar (`PARADO` na lista), explique o erro e só agende de novo com novo ok.
