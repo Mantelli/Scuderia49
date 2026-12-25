@@ -11,8 +11,8 @@ tags:
   - post
 status: Postado
 image: ""
-tituloBusca: "Megane Grand Tour 2011: compra, velas e freios em casa"
-resumoBusca: "Por que comprar uma Renault Megane Grand Tour 2011, quanto deu o primeiro orçamento e como foi trocar velas, discos e pastilhas de freio em casa."
+tituloBusca: "Megane Grand Tour 2011/2012: compra, velas e freios em casa"
+resumoBusca: "Por que comprar uma Renault Megane Grand Tour 2011/2012, quanto deu o primeiro orçamento e como foi trocar velas, discos e pastilhas de freio em casa."
 ---
 
 > [!ABSTRACT] O Lead
@@ -21,7 +21,7 @@ resumoBusca: "Por que comprar uma Renault Megane Grand Tour 2011, quanto deu o p
 ---
 Anatomia de um Fracasso: Por que a Megane S49 morreu?
 
-Bom, como toda história precisamos começar do começo, porque raios alguém escolheria uma Renault Megane Grand Tour 2011 como carro da família?
+Bom, como toda história precisamos começar do começo, porque raios alguém escolheria uma Renault Megane Grand Tour 2011/2012 como carro da família?
 
 ## O Começo do Erro
 
@@ -33,7 +33,7 @@ Claro, no mundo das _wagons_, não conheço outra com mais "detalhes" do que a M
 
 Antes da Bernardete, eu acelerava um Chevrolet Cruze 1.8 Automático. Era um bom carro, mas estava me levando à falência. No posto, o frentista sorria e eu chorava; na oficina, o orçamento era sempre em "barões". Quando decidi que era hora de investir em um imóvel e reorganizar a vida, o sacrifício foi inevitável: vendi o Cruze.
 
-Mas eu precisava de algo que me fizesse olhar para trás ao estacionar. O alvo foi específico: Renault Megane Grand Tour, 2011, preta, com aquele interior de tecido que nem a Renault sabe se é veludo ou nostalgia. Antes mesmo de fechar o negócio, eu já era doutor em fóruns de Megane e grupos de WhatsApp. Eu já sabia que, para mim, Megane é "A" Megane. Feminino.
+Mas eu precisava de algo que me fizesse olhar para trás ao estacionar. O alvo foi específico: Renault Megane Grand Tour, 2011/2012, preta, com aquele interior de tecido que nem a Renault sabe se é veludo ou nostalgia. Antes mesmo de fechar o negócio, eu já era doutor em fóruns de Megane e grupos de WhatsApp. Eu já sabia que, para mim, Megane é "A" Megane. Feminino.
 
 E aí surgiu a **Bernardete**. O nome veio de uma mistura de nostalgia por peruas antigas (como as velhas Variants que víamos nas ruas de Chapecó) e o timing perfeito de uma maratona de _The Big Bang Theory_.
 
